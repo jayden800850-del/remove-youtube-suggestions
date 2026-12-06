@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remove YouTube Suggestions</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge">RYS</span>
+        <div>
+          <h1>Remove YouTube Suggestions</h1>
+          <p class="subtitle">Clean YouTube interface controls</p>
+        </div>
+      </div>
+      <label class="switch" title="Master On/Off">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search settings (e.g. shorts, share, gemini, autoplay)..." autocomplete="off" />
+      <button type="button" id="clearSearchBtn" class="clear-search hidden" aria-label="Clear search">×</button>
+    </div>
+
+    <!-- Tabs -->
+    <nav class="tabs" id="tabsBar" role="tablist">
+      <button class="tab active" data-tab="feed">Home &amp; Feed</button>
+      <button class="tab" data-tab="watch">Watch</button>
+      <button class="tab" data-tab="buttons">Buttons</button>
+      <button class="tab" data-tab="nav">Nav &amp; Search</button>
+    </nav>
+
+    <div class="panels" id="controlsContainer">
+      <!-- Home & Feed -->
+      <section class="panel active" data-panel="feed">
+        <div class="row">
+          <span>Hide homepage recommendations</span>
+          <label class="switch"><input type="checkbox" data-key="hideHomeFeed" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide homepage category chips</span>
+          <label class="switch"><input type="checkbox" data-key="hideHomeChips" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide Shorts everywhere</span>
+          <label class="switch"><input type="checkbox" data-key="hideShorts" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Redirect Shorts to normal player</span>
+          <label class="switch"><input type="checkbox" data-key="redirectShorts" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Redirect homepage to</span>
+          <select data-key="homeRedirect">
+            <option value="none">None</option>
+            <option value="subscriptions">Subscriptions</option>
+            <option value="watch_later">Watch Later</option>
+            <option value="library">Library</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Watch Page -->
+      <section class="panel" data-panel="watch">
+        <div class="row">
+          <span>Hide sidebar recommendations</span>
+          <label class="switch"><input type="checkbox" data-key="hideSidebar" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide end-of-video suggestions</span>
+          <label class="switch"><input type="checkbox" data-key="hideEndscreen" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide comments</span>
+          <label class="switch"><input type="checkbox" data-key="hideComments" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide comment replies only</span>
+          <label class="switch"><input type="checkbox" data-key="hideCommentReplies" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide livestream chat</span>
+          <label class="switch"><input type="checkbox" data-key="hideLiveChat" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide live chat replay</span>
+          <label class="switch"><input type="checkbox" data-key="hideLiveChatReplay" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide video description</span>
+          <label class="switch"><input type="checkbox" data-key="hideDescription" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Disable autoplay</span>
+          <label class="switch"><input type="checkbox" data-key="disableAutoplay" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Disable ambient mode</span>
+          <label class="switch"><input type="checkbox" data-key="disableAmbient" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Auto theater mode</span>
+          <label class="switch"><input type="checkbox" data-key="autoTheater" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Auto-skip &amp; close ads</span>
+          <label class="switch"><input type="checkbox" data-key="skipAds" /><span class="slider"></span></label>
+        </div>
+      </section>
+
+      <!-- Buttons -->
+      <section class="panel" data-panel="buttons">
+        <div class="row">
+          <span>Hide Subscribe button</span>
+          <label class="switch"><input type="checkbox" data-key="hideSubscribe" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide Join button</span>
+          <label class="switch"><input type="checkbox" data-key="hideJoinButton" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide Like &amp; Dislike buttons</span>
+          <label class="switch"><input type="checkbox" data-key="hideLikeDislike" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide Share button</span>
+          <label class="switch"><input type="checkbox" data-key="hideShare" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide Download button</span>
+          <label class="switch"><input type="checkbox" data-key="hideDownload" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide Ask Gemini button</span>
+          <label class="switch"><input type="checkbox" data-key="hideAskGemini" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide three-dot menu buttons</span>
+          <label class="switch"><input type="checkbox" data-key="hideThreeDots" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide Create button</span>
+          <label class="switch"><input type="checkbox" data-key="hideCreateButton" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide Voice Search button</span>
+          <label class="switch"><input type="checkbox" data-key="hideVoiceSearch" /><span class="slider"></span></label>
+        </div>
+      </section>
+
+      <!-- Nav & Search -->
+      <section class="panel" data-panel="nav">
+        <div class="row">
+          <span>Hide search bar suggestions</span>
+          <label class="switch"><input type="checkbox" data-key="hideSearchSuggestions" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide extra search shelves</span>
+          <label class="switch"><input type="checkbox" data-key="hideExtraSearch" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide left navigation sidebar</span>
+          <label class="switch"><input type="checkbox" data-key="hideLeftNav" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Hide notification bell</span>
+          <label class="switch"><input type="checkbox" data-key="hideNotifications" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Thumbnails</span>
+          <select data-key="thumbnailMode">
+            <option value="normal">Normal</option>
+            <option value="blur">Blur (hover to reveal)</option>
+            <option value="hide">Hidden</option>
+          </select>
+        </div>
+        <div class="row">
+          <span>Grayscale mode</span>
+          <label class="switch"><input type="checkbox" data-key="grayscale" /><span class="slider"></span></label>
+        </div>
+      </section>
+
+      <div class="empty-search hidden" id="emptySearch">No matching settings found.</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
