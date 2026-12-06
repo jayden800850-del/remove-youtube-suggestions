@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Remove YouTube Suggestions (Unpaywalled)",
+  "name": "Remove YouTube Suggestions",
   "version": "1.0.0",
-  "description": "Hide YouTube recommendations, Shorts, comments, sidebar, and distractions—with all focus, redirect, and schedule features unlocked free.",
+  "description": "Hide YouTube recommendations, Shorts, comments, sidebar, and distractions—with all focus, redirect, and schedule features",
   "permissions": ["storage"],
   "content_scripts": [
     {
