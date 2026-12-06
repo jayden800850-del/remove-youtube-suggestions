@@ -1,4 +1,4 @@
-// Remove YouTube Suggestions (Unpaywalled) - Content Script
+// Remove YouTube Suggestions  - Content Script
 // Runs at document_start to prevent flash of recommendations and handles YouTube SPA navigation.
 
 const STORAGE_KEY = "rys_free_settings";
